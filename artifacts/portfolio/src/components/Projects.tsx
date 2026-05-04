@@ -72,12 +72,19 @@ function ProjectCard({ project, index }: { project: any, index: number }) {
       }}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.1, duration: 0.5 }}
+      whileHover={{ y: -6, boxShadow: "0 0 30px rgba(59,130,246,0.15)" }}
+      transition={{ delay: index * 0.1, duration: 0.5, hover: { duration: 0.25 } }}
       viewport={{ once: true }}
-      className={`group relative rounded-xl glass-card overflow-hidden cursor-pointer transition-colors duration-300 ${project.borderGlow} hover:-translate-y-1`}
+      className={`group relative rounded-xl glass-card overflow-hidden cursor-pointer transition-colors duration-300 ${project.borderGlow}`}
       data-testid={`project-card-${index}`}
     >
-      <div className={`h-32 bg-gradient-to-b ${project.color} border-b border-border/50`} style={{ transform: "translateZ(20px)" }} />
+      <div className="shimmer-line" data-testid={`shimmer-${index}`} />
+      
+      <div className={`relative h-32 bg-gradient-to-b ${project.color} border-b border-border/50`} style={{ transform: "translateZ(20px)" }}>
+        <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+      </div>
+      
       <div className="p-6" style={{ transform: "translateZ(30px)" }}>
         <div className="flex items-center justify-between mb-3">
           <h3 className="text-xl font-semibold text-foreground">{project.title}</h3>

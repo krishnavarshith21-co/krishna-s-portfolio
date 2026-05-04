@@ -13,9 +13,11 @@ export function Contact() {
         </div>
         
         <div className="flex flex-col gap-4">
-          <a 
+          <motion.a 
+            whileHover={{ y: -2 }}
+            transition={{ duration: 0.2 }}
             href="mailto:krishnavarshith21@gmail.com"
-            className="group flex items-center justify-between p-6 rounded-xl glass-card hover:bg-card-foreground/5 transition-colors"
+            className="group flex items-center justify-between p-6 rounded-xl glass-card hover:bg-card-foreground/5 hover:border-blue-500/30 hover:shadow-[0_0_20px_rgba(59,130,246,0.1)] transition-all duration-300"
             data-testid="link-contact-email"
           >
             <div className="flex items-center gap-4">
@@ -28,16 +30,18 @@ export function Contact() {
               </div>
             </div>
             <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-          </a>
+          </motion.a>
 
-          <a 
+          <motion.a 
+            whileHover={{ y: -2 }}
+            transition={{ duration: 0.2 }}
             href="tel:+919121723108"
-            className="group flex items-center justify-between p-6 rounded-xl glass-card hover:bg-card-foreground/5 transition-colors"
+            className="group flex items-center justify-between p-6 rounded-xl glass-card hover:bg-card-foreground/5 hover:border-violet-500/30 hover:shadow-[0_0_20px_rgba(139,92,246,0.1)] transition-all duration-300"
             data-testid="link-contact-phone"
           >
             <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20 group-hover:bg-primary/20 transition-colors">
-                <Phone className="w-5 h-5 text-primary" />
+              <div className="w-10 h-10 rounded-full bg-violet-500/10 flex items-center justify-center border border-violet-500/20 group-hover:bg-violet-500/20 transition-colors">
+                <Phone className="w-5 h-5 text-violet-400" />
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Phone</p>
@@ -45,18 +49,20 @@ export function Contact() {
               </div>
             </div>
             <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-          </a>
+          </motion.a>
           
-          <a 
+          <motion.a 
+            whileHover={{ y: -2 }}
+            transition={{ duration: 0.2 }}
             href="https://github.com/krishnavarshith21-co"
             target="_blank"
             rel="noreferrer"
-            className="group flex items-center justify-between p-6 rounded-xl glass-card hover:bg-card-foreground/5 transition-colors"
+            className="group flex items-center justify-between p-6 rounded-xl glass-card hover:bg-card-foreground/5 hover:border-green-500/30 hover:shadow-[0_0_20px_rgba(34,197,94,0.1)] transition-all duration-300"
             data-testid="link-contact-github"
           >
             <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20 group-hover:bg-primary/20 transition-colors">
-                <Github className="w-5 h-5 text-primary" />
+              <div className="w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center border border-green-500/20 group-hover:bg-green-500/20 transition-colors">
+                <Github className="w-5 h-5 text-green-400" />
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">GitHub</p>
@@ -64,7 +70,7 @@ export function Contact() {
               </div>
             </div>
             <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-          </a>
+          </motion.a>
         </div>
       </div>
     </section>

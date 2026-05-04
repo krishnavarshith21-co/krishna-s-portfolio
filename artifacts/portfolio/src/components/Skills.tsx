@@ -32,21 +32,22 @@ export function Skills() {
         <div className="h-1 w-12 bg-primary rounded" />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {SKILL_GROUPS.map((group, idx) => (
           <motion.div
             key={group.title}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: idx * 0.1, duration: 0.5 }}
+            whileHover={{ y: -2 }}
+            transition={{ delay: idx * 0.1, duration: 0.5, hover: { duration: 0.2 } }}
             viewport={{ once: true }}
-            className="p-6 rounded-xl glass-card group hover:border-primary/30 transition-colors"
+            className="p-6 rounded-xl glass-card bg-gradient-to-br from-white/[0.03] to-transparent group hover:border-primary/30 transition-colors"
           >
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20 group-hover:bg-primary/20 transition-colors">
                 {group.icon}
               </div>
-              <h3 className="text-xl font-semibold text-foreground">{group.title}</h3>
+              <h3 className="text-xl font-bold tracking-tight text-foreground">{group.title}</h3>
             </div>
             
             <div className="flex flex-wrap gap-2">

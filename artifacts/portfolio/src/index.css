@@ -62,6 +62,13 @@
 
   --animate-light-sweep: light-sweep 15s linear infinite;
   --animate-typewriter: typing 2s steps(40, end), blink .75s step-end infinite;
+  --animate-gradient-shift: gradient-shift 6s ease infinite;
+  --animate-float: float 3s ease-in-out infinite;
+
+  @keyframes gradient-shift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  @keyframes glow-pulse { 0%, 100% { opacity: 0.4; transform: translate(-50%, -50%) scale(1); } 50% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.05); } }
+  @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+  @keyframes dot-bounce { 0%, 80%, 100% { transform: translateY(0); opacity: 0.4; } 40% { transform: translateY(-4px); opacity: 1; } }
 
   @keyframes light-sweep {
     0% { background-position: -200% center; }
@@ -224,6 +231,7 @@
   background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.1) 40%, transparent 70%);
   z-index: 0;
   pointer-events: none;
+  animation: glow-pulse 4s ease-in-out infinite;
 }
 
 .glass-card {
@@ -238,4 +246,36 @@
   -webkit-text-fill-color: transparent;
   background-clip: text;
   color: transparent;
+  background-size: 200% 200%;
+  animation: var(--animate-gradient-shift);
+}
+
+.btn-glow {
+  transition: all 0.2s ease;
+}
+.btn-glow:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+}
+
+.shimmer-line {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: left 0.5s ease;
+}
+.group:hover .shimmer-line {
+  left: 100%;
+}
+
+.typing-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: hsl(var(--primary));
+  animation: var(--animate-dot-bounce, dot-bounce 1.4s ease-in-out infinite);
 }
