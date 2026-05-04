@@ -1,167 +1,112 @@
 import { motion } from "framer-motion";
-import { Star } from "lucide-react";
 
-type Level = "Expert" | "Advanced" | "Intermediate";
-
-interface Skill {
+interface BuildArea {
   name: string;
-  level: Level;
-  top?: boolean;
+  description: string;
+  stack: string[];
+  accentColor: string;
 }
 
-const SKILLS: Skill[] = [
-  { name: "React", level: "Expert", top: true },
-  { name: "Python", level: "Expert", top: true },
-  { name: "AI Integration", level: "Expert", top: true },
-  { name: "JavaScript", level: "Expert" },
-  { name: "REST APIs", level: "Expert" },
-  { name: "FastAPI", level: "Advanced" },
-  { name: "MongoDB", level: "Advanced" },
-  { name: "Next.js", level: "Advanced" },
-  { name: "TypeScript", level: "Advanced" },
-  { name: "OpenAI API", level: "Advanced" },
-  { name: "SQL", level: "Intermediate" },
-  { name: "C++", level: "Intermediate" },
-  { name: "ML Basics", level: "Intermediate" },
+const BUILD_AREAS: BuildArea[] = [
+  {
+    name: "Frontend",
+    description:
+      "I reach for React because it lets me compose fast, ship typed components, and integrate AI outputs directly into a reactive UI. Every interface I build is component-driven, typed, and optimized for perceived performance — users shouldn't feel the latency of an AI call.",
+    stack: ["React", "TypeScript", "Next.js", "Tailwind CSS", "Framer Motion"],
+    accentColor: "#3b82f6",
+  },
+  {
+    name: "APIs & Backend",
+    description:
+      "I build stateless REST APIs with FastAPI — fast to write, auto-documented, and production-ready from the start. I wire MongoDB for flexible document storage and SQL when relational integrity matters. Every endpoint is typed with Pydantic and validated before it touches the database.",
+    stack: ["Python", "FastAPI", "MongoDB", "SQL", "Express.js"],
+    accentColor: "#8b5cf6",
+  },
+  {
+    name: "AI Integration",
+    description:
+      "I don't train models — I orchestrate them. I connect OpenAI and similar APIs with structured prompt engineering, multi-pass chains, and schema-enforced outputs. Streaming is the default, fallback chains are always in place, and I validate every model output before it reaches the user.",
+    stack: ["OpenAI API", "Prompt Engineering", "LangChain", "Zod Validation", "Streaming"],
+    accentColor: "#10b981",
+  },
+  {
+    name: "Engineering Foundation",
+    description:
+      "Strong DSA fundamentals from C++ give me a base to reason about complexity and optimize critical paths when needed. Git discipline keeps my codebases clean and reviewable. I think in systems before I write code — data flow, failure modes, and scalability are always part of the design.",
+    stack: ["Git", "DSA", "C++", "System Design", "REST Architecture"],
+    accentColor: "#f59e0b",
+  },
 ];
 
-const LEVEL_CONFIG: Record<Level, { label: string; bars: number; color: string; bg: string; border: string }> = {
-  Expert:       { label: "Expert",       bars: 3, color: "#3b82f6", bg: "rgba(59,130,246,0.12)",  border: "rgba(59,130,246,0.35)" },
-  Advanced:     { label: "Advanced",     bars: 2, color: "#8b5cf6", bg: "rgba(139,92,246,0.12)", border: "rgba(139,92,246,0.35)" },
-  Intermediate: { label: "Intermediate", bars: 1, color: "#64748b", bg: "rgba(100,116,139,0.1)",  border: "rgba(100,116,139,0.25)" },
-};
-
-function LevelDots({ bars, color }: { bars: number; color: string }) {
-  return (
-    <div className="flex items-center gap-0.5">
-      {[1, 2, 3].map((i) => (
-        <div
-          key={i}
-          className="w-1.5 h-1.5 rounded-full transition-all"
-          style={{
-            background: i <= bars ? color : "rgba(255,255,255,0.1)",
-            boxShadow: i <= bars ? `0 0 4px ${color}80` : "none",
-          }}
-        />
-      ))}
-    </div>
-  );
-}
-
-function SkillChip({ skill, index }: { skill: Skill; index: number }) {
-  const cfg = LEVEL_CONFIG[skill.level];
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.85 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      whileHover={{ scale: 1.06, y: -2 }}
-      transition={{ delay: index * 0.04, duration: 0.3 }}
-      viewport={{ once: true }}
-      className="relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl cursor-default"
-      style={{
-        background: cfg.bg,
-        border: `1px solid ${cfg.border}`,
-        boxShadow: skill.top ? `0 0 16px ${cfg.color}20` : "none",
-      }}
-      data-testid={`skill-chip-${skill.name}`}
-    >
-      {skill.top && (
-        <Star
-          className="w-3 h-3 shrink-0"
-          style={{ color: cfg.color, fill: cfg.color }}
-        />
-      )}
-      <span className="text-sm font-medium text-white/80">{skill.name}</span>
-      <LevelDots bars={cfg.bars} color={cfg.color} />
-    </motion.div>
-  );
-}
-
 export function Skills() {
-  const expert = SKILLS.filter((s) => s.level === "Expert");
-  const advanced = SKILLS.filter((s) => s.level === "Advanced");
-  const intermediate = SKILLS.filter((s) => s.level === "Intermediate");
-
   return (
-    <section id="skills" className="py-24 px-6 max-w-6xl mx-auto">
+    <section id="skills" className="py-24 px-6 max-w-5xl mx-auto">
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         viewport={{ once: true }}
-        className="mb-14"
+        className="mb-16"
       >
-        <h2 className="text-3xl font-extrabold tracking-tight mb-2 text-white">Technical Arsenal</h2>
-        <div className="h-1 w-12 rounded-full" style={{ background: "linear-gradient(90deg, #3b82f6, #8b5cf6)" }} />
-        <p className="mt-4 text-white/35 text-sm">
-          <span className="inline-flex items-center gap-1.5">
-            <Star className="w-3 h-3 text-blue-400" style={{ fill: "#3b82f6" }} />
-            = top skill &nbsp;·&nbsp;
-          </span>
-          three dots = Expert &nbsp;·&nbsp; two = Advanced &nbsp;·&nbsp; one = Intermediate
+        <p className="text-xs font-bold uppercase tracking-widest text-white/25 mb-3">Technical Approach</p>
+        <h2 className="text-3xl font-extrabold text-white tracking-tight">How I Build Systems</h2>
+        <p className="mt-3 text-white/35 text-sm max-w-lg">
+          Not a list of buzzwords — a description of how I actually think and what I reach for when building.
         </p>
       </motion.div>
 
-      <div className="space-y-10">
-        {/* Expert */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-        >
-          <p className="text-xs font-bold uppercase tracking-widest text-blue-400 mb-4">Expert</p>
-          <div className="flex flex-wrap gap-3">
-            {expert.map((s, i) => <SkillChip key={s.name} skill={s} index={i} />)}
-          </div>
-        </motion.div>
+      <div className="space-y-0 border-t border-white/8">
+        {BUILD_AREAS.map((area, idx) => (
+          <motion.div
+            key={area.name}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: idx * 0.08, duration: 0.5 }}
+            viewport={{ once: true }}
+            className="py-10 border-b border-white/8 grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6 md:gap-16"
+            data-testid={`build-area-${idx}`}
+          >
+            <div className="shrink-0">
+              <p
+                className="text-sm font-bold mb-1"
+                style={{ color: area.accentColor }}
+              >
+                {area.name}
+              </p>
+              <div className="flex flex-wrap gap-1.5 mt-3">
+                {area.stack.map((s) => (
+                  <span
+                    key={s}
+                    className="text-[10px] font-medium px-2 py-0.5 rounded text-white/40"
+                    style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)" }}
+                  >
+                    {s}
+                  </span>
+                ))}
+              </div>
+            </div>
 
-        {/* Advanced */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          viewport={{ once: true }}
-        >
-          <p className="text-xs font-bold uppercase tracking-widest text-violet-400 mb-4">Advanced</p>
-          <div className="flex flex-wrap gap-3">
-            {advanced.map((s, i) => <SkillChip key={s.name} skill={s} index={i} />)}
-          </div>
-        </motion.div>
-
-        {/* Intermediate */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          viewport={{ once: true }}
-        >
-          <p className="text-xs font-bold uppercase tracking-widest text-white/30 mb-4">Intermediate</p>
-          <div className="flex flex-wrap gap-3">
-            {intermediate.map((s, i) => <SkillChip key={s.name} skill={s} index={i} />)}
-          </div>
-        </motion.div>
-
-        {/* Code identity block */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          viewport={{ once: true }}
-          className="rounded-xl p-5 font-mono text-xs leading-relaxed max-w-sm"
-          style={{
-            background: "rgba(255,255,255,0.03)",
-            border: "1px solid rgba(255,255,255,0.07)",
-          }}
-        >
-          <p className="text-white/20 mb-1">{"// my approach"}</p>
-          <p><span className="text-blue-400">const</span> <span className="text-white/70">build</span> <span className="text-white/30">=</span> <span className="text-violet-400">{"{"}</span></p>
-          <p className="pl-4"><span className="text-green-400">speed</span><span className="text-white/30">:</span> <span className="text-amber-300">"ship in days, not weeks"</span><span className="text-white/30">,</span></p>
-          <p className="pl-4"><span className="text-green-400">focus</span><span className="text-white/30">:</span> <span className="text-amber-300">"real-world impact"</span><span className="text-white/30">,</span></p>
-          <p className="pl-4"><span className="text-green-400">stack</span><span className="text-white/30">:</span> <span className="text-amber-300">"AI-first"</span><span className="text-white/30">,</span></p>
-          <p><span className="text-violet-400">{"}"}</span></p>
-        </motion.div>
+            <p className="text-white/55 text-sm leading-relaxed">{area.description}</p>
+          </motion.div>
+        ))}
       </div>
+
+      {/* Engineering philosophy footer */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={{ delay: 0.3, duration: 0.6 }}
+        viewport={{ once: true }}
+        className="mt-12 rounded-xl p-6 font-mono text-xs leading-loose"
+        style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)" }}
+      >
+        <p className="text-white/20 mb-2">{"// Philosophy"}</p>
+        <p><span className="text-blue-400">const</span> <span className="text-white/60">principle</span> <span className="text-white/25">=</span> <span className="text-violet-400">{"{"}</span></p>
+        <p className="pl-5"><span className="text-green-400">shipping</span><span className="text-white/25">:</span> <span className="text-amber-300">"faster than you'd expect"</span><span className="text-white/25">,</span></p>
+        <p className="pl-5"><span className="text-green-400">quality</span><span className="text-white/25">:</span> <span className="text-amber-300">"typed, validated, documented"</span><span className="text-white/25">,</span></p>
+        <p className="pl-5"><span className="text-green-400">approach</span><span className="text-white/25">:</span> <span className="text-amber-300">"systems thinking first, code second"</span><span className="text-white/25">,</span></p>
+        <p><span className="text-violet-400">{"}"}</span></p>
+      </motion.div>
     </section>
   );
 }

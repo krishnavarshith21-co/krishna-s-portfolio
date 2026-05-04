@@ -8,10 +8,10 @@ export function Hero() {
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const mouseXSpring = useSpring(x, { stiffness: 80, damping: 25 });
-  const mouseYSpring = useSpring(y, { stiffness: 80, damping: 25 });
-  const translateX = useTransform(mouseXSpring, [-0.5, 0.5], ["-12px", "12px"]);
-  const translateY = useTransform(mouseYSpring, [-0.5, 0.5], ["-8px", "8px"]);
+  const mouseXSpring = useSpring(x, { stiffness: 80, damping: 28 });
+  const mouseYSpring = useSpring(y, { stiffness: 80, damping: 28 });
+  const translateX = useTransform(mouseXSpring, [-0.5, 0.5], ["-10px", "10px"]);
+  const translateY = useTransform(mouseYSpring, [-0.5, 0.5], ["-7px", "7px"]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!ref.current) return;
@@ -30,19 +30,23 @@ export function Hero() {
       className="relative min-h-[100dvh] flex flex-col items-center justify-center pt-20 overflow-hidden"
     >
       <ParticleCanvas />
-      <div className="hero-glow" />
+      {/* Subtle glow — reduced */}
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full pointer-events-none"
+        style={{ background: "radial-gradient(circle, rgba(59,130,246,0.06) 0%, transparent 65%)" }}
+      />
 
       <motion.div
         style={{ x: translateX, y: translateY }}
         className="relative z-10 text-center max-w-3xl px-6"
       >
-        {/* Status badge */}
+        {/* Status pill */}
         <motion.div
-          initial={{ opacity: 0, y: -12 }}
+          initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium text-blue-400 mb-8"
-          style={{ background: "rgba(59,130,246,0.08)", border: "1px solid rgba(59,130,246,0.2)" }}
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium text-blue-400/80 mb-8"
+          style={{ background: "rgba(59,130,246,0.07)", border: "1px solid rgba(59,130,246,0.18)" }}
         >
           <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
           Open to new opportunities
@@ -58,52 +62,50 @@ export function Hero() {
           <span className="text-gradient">Krishna Varshith</span>
         </motion.h1>
 
-        <motion.div
+        <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.25, duration: 0.5 }}
-          className="mb-4"
+          className="text-xl md:text-2xl text-white/70 font-medium mb-4 leading-snug"
         >
-          <p className="text-xl md:text-2xl text-foreground font-medium inline-block overflow-hidden whitespace-nowrap border-r-2 border-primary animate-[typing_2s_steps(40,end),blink_.75s_step-end_infinite]">
-            I build AI-powered web applications that solve real-world problems.
-          </p>
-        </motion.div>
+          I design and ship AI-powered systems that solve real-world problems.
+        </motion.p>
 
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.45, duration: 0.5 }}
-          className="text-lg text-white/40 mb-12"
+          transition={{ delay: 0.4, duration: 0.5 }}
+          className="text-base text-white/35 mb-12"
         >
-          Focused on APIs, rapid prototyping, and scalable systems.
+          Based in Hyderabad · Full-stack AI developer · Ships fast
         </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.65, duration: 0.5 }}
+          transition={{ delay: 0.6, duration: 0.5 }}
           className="flex flex-wrap items-center justify-center gap-4"
         >
           <motion.button
-            whileHover={{ scale: 1.04, boxShadow: "0 0 32px rgba(59,130,246,0.45)" }}
+            whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
             className="flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-white transition-all duration-200"
-            style={{ background: "linear-gradient(135deg, #2563eb, #7c3aed)", boxShadow: "0 0 20px rgba(59,130,246,0.3)" }}
+            style={{ background: "linear-gradient(135deg, #1d4ed8, #6d28d9)", boxShadow: "0 0 18px rgba(29,78,216,0.25)" }}
             data-testid="button-view-projects"
           >
-            View Projects
+            View Case Studies
             <ArrowRight className="w-4 h-4" />
           </motion.button>
 
           <motion.a
-            whileHover={{ scale: 1.04 }}
+            whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             href="https://github.com/krishnavarshith21-co"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-white/60 hover:text-white transition-all duration-200"
-            style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)" }}
+            className="flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-white/55 hover:text-white/80 transition-all duration-200"
+            style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.09)" }}
             data-testid="link-github-hero"
           >
             <Github className="w-4 h-4" />
@@ -115,16 +117,16 @@ export function Hero() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 0.5 }}
-          className="mt-20 flex flex-col items-center gap-2"
+          transition={{ delay: 1.3, duration: 0.5 }}
+          className="mt-20 flex flex-col items-center"
         >
           <motion.div
             animate={{ y: [0, 6, 0] }}
             transition={{ duration: 1.8, repeat: Infinity }}
             className="w-5 h-8 rounded-full flex items-start justify-center pt-1.5"
-            style={{ border: "1px solid rgba(255,255,255,0.12)" }}
+            style={{ border: "1px solid rgba(255,255,255,0.1)" }}
           >
-            <div className="w-1 h-2 rounded-full" style={{ background: "rgba(255,255,255,0.25)" }} />
+            <div className="w-1 h-2 rounded-full" style={{ background: "rgba(255,255,255,0.2)" }} />
           </motion.div>
         </motion.div>
       </motion.div>
