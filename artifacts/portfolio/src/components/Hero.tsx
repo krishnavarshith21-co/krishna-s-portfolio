@@ -8,10 +8,8 @@ export function Hero() {
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-
   const mouseXSpring = useSpring(x, { stiffness: 80, damping: 25 });
   const mouseYSpring = useSpring(y, { stiffness: 80, damping: 25 });
-
   const translateX = useTransform(mouseXSpring, [-0.5, 0.5], ["-12px", "12px"]);
   const translateY = useTransform(mouseYSpring, [-0.5, 0.5], ["-8px", "8px"]);
 
@@ -22,10 +20,7 @@ export function Hero() {
     y.set((e.clientY - rect.top) / rect.height - 0.5);
   };
 
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
+  const handleMouseLeave = () => { x.set(0); y.set(0); };
 
   return (
     <section
@@ -34,22 +29,19 @@ export function Hero() {
       onMouseLeave={handleMouseLeave}
       className="relative min-h-[100dvh] flex flex-col items-center justify-center pt-20 overflow-hidden"
     >
-      {/* Particle field */}
       <ParticleCanvas />
-
-      {/* Hero glow */}
       <div className="hero-glow" />
 
       <motion.div
         style={{ x: translateX, y: translateY }}
         className="relative z-10 text-center max-w-3xl px-6"
       >
-        {/* Role badge */}
+        {/* Status badge */}
         <motion.div
           initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium text-primary/80 mb-8"
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium text-blue-400 mb-8"
           style={{ background: "rgba(59,130,246,0.08)", border: "1px solid rgba(59,130,246,0.2)" }}
         >
           <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
@@ -63,7 +55,7 @@ export function Hero() {
           className="text-6xl md:text-8xl font-extrabold tracking-tight mb-6 leading-none"
         >
           Hi, I'm{" "}
-          <span className="text-gradient">Krishna</span>
+          <span className="text-gradient">Krishna Varshith</span>
         </motion.h1>
 
         <motion.div
@@ -97,7 +89,7 @@ export function Hero() {
             whileTap={{ scale: 0.97 }}
             onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
             className="flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-white transition-all duration-200"
-            style={{ background: "linear-gradient(135deg, #3b82f6, #8b5cf6)", boxShadow: "0 0 20px rgba(59,130,246,0.3)" }}
+            style={{ background: "linear-gradient(135deg, #2563eb, #7c3aed)", boxShadow: "0 0 20px rgba(59,130,246,0.3)" }}
             data-testid="button-view-projects"
           >
             View Projects
@@ -110,7 +102,7 @@ export function Hero() {
             href="https://github.com/krishnavarshith21-co"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-white/70 hover:text-white transition-all duration-200"
+            className="flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-white/60 hover:text-white transition-all duration-200"
             style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)" }}
             data-testid="link-github-hero"
           >
@@ -119,7 +111,7 @@ export function Hero() {
           </motion.a>
         </motion.div>
 
-        {/* Scroll hint */}
+        {/* Scroll indicator */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -130,9 +122,9 @@ export function Hero() {
             animate={{ y: [0, 6, 0] }}
             transition={{ duration: 1.8, repeat: Infinity }}
             className="w-5 h-8 rounded-full flex items-start justify-center pt-1.5"
-            style={{ border: "1px solid rgba(255,255,255,0.15)" }}
+            style={{ border: "1px solid rgba(255,255,255,0.12)" }}
           >
-            <div className="w-1 h-2 rounded-full" style={{ background: "rgba(255,255,255,0.3)" }} />
+            <div className="w-1 h-2 rounded-full" style={{ background: "rgba(255,255,255,0.25)" }} />
           </motion.div>
         </motion.div>
       </motion.div>
