@@ -220,18 +220,18 @@
   animation: light-sweep 15s linear infinite;
 }
 
-/* Radial Glow */
+/* Radial Glow — hero only, reduced intensity */
 .hero-glow {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.1) 40%, transparent 70%);
+  width: 680px;
+  height: 680px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.09) 0%, rgba(139, 92, 246, 0.06) 45%, transparent 70%);
   z-index: 0;
   pointer-events: none;
-  animation: glow-pulse 4s ease-in-out infinite;
+  animation: glow-pulse 5s ease-in-out infinite;
 }
 
 .glass-card {

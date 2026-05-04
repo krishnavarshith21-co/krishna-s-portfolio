@@ -49,7 +49,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="text-5xl md:text-7xl font-bold tracking-tight mb-6"
+          className="text-6xl md:text-8xl font-extrabold tracking-tight mb-6"
         >
           Hi, I'm <span className="text-gradient">Krishna</span>
         </motion.h1>
