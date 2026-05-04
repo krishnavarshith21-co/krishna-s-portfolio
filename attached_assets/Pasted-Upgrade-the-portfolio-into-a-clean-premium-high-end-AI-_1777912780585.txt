@@ -1,0 +1,183 @@
+Upgrade the portfolio into a clean, premium, high-end AI developer website with strong visual hierarchy and controlled design system.
+
+Name: Krishna Varshith Kamanaboina  
+Location: Hyderabad, India  
+GitHub: https://github.com/krishnavarshith21-co  
+
+Role: AI Application Developer | Web Application Builder  
+
+GOAL:
+Make the portfolio feel like a modern SaaS product — clean, fast, and visually strong.
+
+-----------------------------------
+
+GLOBAL DESIGN RULES:
+
+- Dark modern theme
+- Minimal and clean (no clutter)
+- Fast loading (<2s)
+- Mobile responsive
+- Consistent spacing system
+- Professional typography
+
+-----------------------------------
+
+BACKGROUND (CRITICAL FIX):
+
+- Remove noisy blobs and heavy gradients
+- Use:
+  - Deep dark base (black → navy gradient)
+  - One radial glow behind hero text
+  - Very subtle animated light sweep
+
+- Max 1–2 gradient layers only
+- No visual noise
+- Clean and focused
+
+-----------------------------------
+
+HERO SECTION:
+
+- Add soft radial glow behind name
+- Use gradient text for name (blue → purple)
+- Keep typing animation subtle
+
+Headline:
+"I build AI-powered web applications that solve real-world problems"
+
+Subtext:
+"Focused on APIs, rapid prototyping, and scalable systems"
+
+Buttons:
+- View Projects
+- GitHub
+
+-----------------------------------
+
+PROJECTS (MAIN FOCUS):
+
+- Verify.ai (highlight: Built in 4–5 hours)
+- Persona Creator
+- MediBuddy AI
+
+Card Design:
+- Glassmorphism light effect
+- Subtle border (not heavy glow)
+- Soft shadow for depth
+- Add preview area (top section)
+- Hover:
+  - slight lift
+  - small tilt
+  - mild glow
+
+-----------------------------------
+
+GITHUB SECTION:
+
+- Contribution graph
+- Stats cards
+- Clean layout
+- No excessive effects
+
+-----------------------------------
+
+SKILLS (PROFESSIONAL ICON SYSTEM):
+
+Frontend:
+HTML, CSS, Bootstrap, JavaScript, React
+
+Backend:
+APIs
+
+Database:
+MongoDB, SQL
+
+Core:
+Python, ML Basics, Git, DSA, C++
+
+STYLE RULES:
+- Use ONE icon library (Lucide or Heroicons)
+- Same size (20px)
+- Same stroke width
+- Icons inside rounded containers
+- Single accent color (blue/purple)
+- Subtle hover glow
+
+-----------------------------------
+
+AI DEMO SECTION:
+
+- Clean chat UI
+- Smooth typing animation
+- Clear spacing
+- No unnecessary effects
+
+-----------------------------------
+
+ASSISTANT (REPLACE COMPLETELY):
+
+REMOVE floating glowing orb.
+
+ADD:
+Floating AI Chat Button (bottom-right)
+
+Behavior:
+- Small circular button with AI icon
+- Soft glow
+- On click → opens chat panel
+
+Chat panel:
+- Smooth slide animation
+- Clean UI
+- Minimal design
+
+-----------------------------------
+
+ABOUT SECTION:
+
+"I build and deploy AI-powered applications quickly, focusing on real-world usability."
+
+-----------------------------------
+
+EDUCATION (FIXED):
+
+Display as card:
+
+B.Tech – AI & Data Science  
+NIAT (NxtWave Institute of Advanced Technologies)  
+Hyderabad, India  
+
+- Add icon
+- Subtle border
+- Clean layout
+
+-----------------------------------
+
+CONTACT:
+
+- Email: krishnavarshith21@gmail.com  
+- Phone: +91-9121723108  
+- GitHub  
+
+- Use icons
+- Make clickable
+- Keep spacing clean
+
+-----------------------------------
+
+ANIMATIONS:
+
+- Fade-in on scroll (0.4–0.6s)
+- Card hover lift (0.2–0.3s)
+- Smooth transitions
+- No heavy animations
+- No distractions
+
+-----------------------------------
+
+FINAL STYLE GOAL:
+
+- Clean like Linear / Stripe
+- Minimal but powerful
+- Focus on projects, not decoration
+- Professional, not flashy
