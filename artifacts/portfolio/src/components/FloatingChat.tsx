@@ -5,14 +5,14 @@ import { motion, AnimatePresence } from "framer-motion";
 const INITIAL_MESSAGE = {
   id: 1,
   role: "ai" as const,
-  text: "I'm an AI built to represent Krishna Varshith Kamanaboina. I can tell you about the systems he's built, how he works, and how to reach him. What would you like to know?",
+  text: "Ask me anything about Krishna's work, stack, or how to reach him.",
 };
 
 const CHIPS = [
-  { label: "What systems have you built?", query: "what systems have you built" },
-  { label: "How do you approach AI integration?", query: "how do you approach ai integration" },
-  { label: "What's your stack?", query: "what is your stack" },
-  { label: "How to reach you?", query: "contact" },
+  { label: "Case studies", query: "what systems have you built" },
+  { label: "AI integration approach", query: "how do you integrate AI" },
+  { label: "Stack breakdown", query: "what is your stack" },
+  { label: "Get in touch", query: "contact" },
 ];
 
 function scrollToSection(id: string) {
@@ -28,12 +28,12 @@ function getAIResponse(text: string): { reply: string; scrollTo?: string } {
     lower.includes("who are you") ||
     lower.includes("who is krishna") ||
     lower.includes("introduce") ||
-    lower.includes("about you") ||
+    lower.includes("about") ||
     lower.includes("tell me")
   ) {
     return {
       reply:
-        "I'm Krishna Varshith Kamanaboina — an AI application developer based in Hyderabad, India. I design and ship AI-powered systems fast. My focus is the space between a real problem and a working product: I take that gap seriously and close it quickly. I'm currently open to new opportunities.",
+        "Krishna Varshith Kamanaboina — AI application developer, Hyderabad, India.\n\nI design and ship AI-powered systems fast. The focus: real problems, working products, short timelines. Three shipped AI products. Currently open to new opportunities.",
     };
   }
 
@@ -45,30 +45,30 @@ function getAIResponse(text: string): { reply: string; scrollTo?: string } {
   ) {
     return {
       reply:
-        "I build AI-powered web systems — full-stack, production-ready, shipped fast. Three recent ones:\n\n• Verify.ai — AI document verification. Built and deployed in 4–5 hours. Cuts manual review time by 90%.\n• Persona Creator — LLM chains that generate consistent AI personas from a one-liner. Schema-validated outputs.\n• MediBuddy AI — Conversational health assistant. Multi-intent classification, safety-first response design.\n\nAll three were built solo, end-to-end.",
+        "Three shipped AI products:\n\n• Verify.ai — AI document verification pipeline. Built as a team of 2 in 4–5 hours. Cuts manual review time 90%.\n• Persona Creator — LLM chains that generate consistent AI personas from a one-liner. Schema-validated output.\n• MediBuddy AI — Multi-intent health assistant. Safety-first triage design. 50+ query types handled.\n\nAll production-ready. Full case studies on this page.",
       scrollTo: "projects",
     };
   }
 
-  if (lower.includes("project") || lower.includes("work") || lower.includes("portfolio") || lower.includes("case")) {
+  if (lower.includes("project") || lower.includes("work") || lower.includes("portfolio") || lower.includes("case stud")) {
     return {
       reply:
-        "I've shipped three AI products recently. Each one is documented with the problem, my architecture decisions, and the results. The full case studies are on the page — click any row to expand.\n\nShort version: Verify.ai (doc verification), Persona Creator (AI personas), MediBuddy AI (health assistant). All built solo, all production-ready.",
+        "Three AI products: Verify.ai (doc verification), Persona Creator (AI personas), MediBuddy AI (health assistant).\n\nEach case study documents the problem, architecture decisions, and results. Click any card to expand the full breakdown.",
       scrollTo: "projects",
     };
   }
 
-  if (lower.includes("ai integration") || lower.includes("how do you approach")) {
+  if (lower.includes("ai integration") || lower.includes("integrate ai") || lower.includes("how do you approach")) {
     return {
       reply:
-        "I don't train models — I orchestrate them. My approach: understand the query type first, route it to the right prompt structure, validate the output against a schema before it touches the UI, and stream it so the response feels instant.\n\nI use OpenAI's API, structured prompt chains, Zod for output validation, and always build a fallback path. AI should degrade gracefully, not fail loudly.",
+        "I don't train models — I orchestrate them.\n\nApproach: classify the query type → route to the right prompt structure → validate output against a schema before it reaches the UI → stream the response.\n\nOpenAI API, structured prompt chains, Zod for output validation, fallback paths for every failure mode. AI should degrade gracefully.",
     };
   }
 
   if (lower.includes("skill") || lower.includes("tech") || lower.includes("stack") || lower.includes("language") || lower.includes("framework")) {
     return {
       reply:
-        "Core stack: React and TypeScript on the frontend, Python with FastAPI on the backend, MongoDB and SQL for data, OpenAI API for AI integration.\n\nHow I pick tools: React because composition is fast. FastAPI because it's typed, auto-documented, and production-ready. MongoDB when the schema needs to flex, SQL when relationships matter. The stack follows the problem.",
+        "Core: React + TypeScript (frontend), Python + FastAPI (backend), MongoDB + SQL (data), OpenAI API (AI).\n\nTool selection follows the problem: React for composition speed, FastAPI for typed auto-documented APIs, MongoDB when schema flexes, SQL when relationships matter.",
       scrollTo: "skills",
     };
   }
@@ -79,39 +79,39 @@ function getAIResponse(text: string): { reply: string; scrollTo?: string } {
     lower.includes("hire") ||
     lower.includes("available") ||
     lower.includes("email") ||
-    lower.includes("phone")
+    lower.includes("in touch")
   ) {
     return {
       reply:
-        "Best way to reach me:\n\n📧 krishnavarshith21@gmail.com\n📞 +91 91217 23108\n\nI'm based in Hyderabad, India. Open to remote roles globally and on-site in India. I respond quickly.",
+        "Direct contact:\n\n📧 krishnavarshith21@gmail.com\n📞 +91 91217 23108\n\nBased in Hyderabad. Open to remote globally, on-site in India. Quick to respond.",
       scrollTo: "contact",
     };
   }
 
-  if (lower.includes("how fast") || lower.includes("ship") || lower.includes("timeline") || lower.includes("deadline")) {
+  if (lower.includes("how fast") || lower.includes("ship") || lower.includes("timeline") || lower.includes("speed")) {
     return {
       reply:
-        "Fast is a relative term — but I shipped Verify.ai in 4–5 hours from idea to deployed product. That's not a party trick; it's the result of having a clear system for building: typed API first, AI integration second, UI third.\n\nFor a real project, I plan before I write code. But once the plan is solid, I move quickly.",
+        "Verify.ai: idea to deployed product in 4–5 hours, as a team of 2.\n\nThat speed comes from a clear build system — typed API contract first, AI integration second, UI third. For a real engagement, I plan before I build. Once the plan is solid, execution is fast.",
     };
   }
 
   if (lower.includes("location") || lower.includes("where") || lower.includes("remote") || lower.includes("india")) {
     return {
       reply:
-        "Based in Hyderabad, India. Open to fully remote roles anywhere in the world and on-site roles within India. I work across time zones without issue — I keep async communication clean and documentation current.",
+        "Hyderabad, India. Open to fully remote roles anywhere, on-site within India. I work across time zones — async communication is clean, documentation stays current.",
     };
   }
 
   if (lower.includes("education") || lower.includes("degree") || lower.includes("university") || lower.includes("college")) {
     return {
       reply:
-        "I'm studying Computer Science. Honestly, most of what I know I've built through projects — 850+ GitHub contributions, three shipped AI products, and a lot of hours reading docs and debugging production systems. Formal education gave me the foundations; building things gave me the rest.",
+        "Computer Science. 850+ GitHub contributions, three shipped AI products, real production systems.\n\nFormal education provided the foundation. Building things — debugging production, reading docs, shipping — provided the rest.",
     };
   }
 
   return {
     reply:
-      "Good question. The short answer: I build AI-powered web systems that solve real problems, and I ship them fast. Want to know about specific projects, how I approach AI integration, or how to get in touch?",
+      "I build AI-powered web systems that solve real problems, and ship them fast. Ask about specific projects, my AI integration approach, or how to get in touch.",
   };
 }
 
@@ -133,7 +133,7 @@ export function FloatingChat() {
     setIsTyping(true);
 
     const { reply, scrollTo } = getAIResponse(text);
-    const delay = Math.max(500, Math.min(reply.length * 2.2, 1400));
+    const delay = Math.max(400, Math.min(reply.length * 1.8, 1200));
 
     setTimeout(() => {
       setMessages((prev) => [...prev, { id: Date.now() + 1, role: "ai", text: reply }]);
@@ -153,22 +153,21 @@ export function FloatingChat() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 28, scale: 0.95 }}
+            initial={{ opacity: 0, y: 20, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 28, scale: 0.95 }}
-            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed bottom-24 right-6 w-[calc(100vw-48px)] md:w-[420px] h-[560px] rounded-2xl flex flex-col overflow-hidden z-50"
+            exit={{ opacity: 0, y: 20, scale: 0.97 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed bottom-24 right-6 w-[calc(100vw-48px)] md:w-[400px] h-[540px] rounded-2xl flex flex-col overflow-hidden z-50"
             style={{
-              background: "rgba(6, 8, 18, 0.97)",
-              backdropFilter: "blur(32px)",
-              boxShadow: "0 0 0 1px rgba(255,255,255,0.06), 0 40px 80px rgba(0,0,0,0.7)",
+              background: "rgba(8, 10, 20, 0.98)",
+              boxShadow: "0 0 0 1px rgba(255,255,255,0.07), 0 32px 64px rgba(0,0,0,0.65)",
             }}
             data-testid="chat-panel"
           >
-            {/* Gradient border top */}
+            {/* Top gradient line */}
             <div
               className="absolute top-0 left-0 right-0 h-px"
-              style={{ background: "linear-gradient(90deg, transparent, rgba(59,130,246,0.5), rgba(139,92,246,0.35), transparent)" }}
+              style={{ background: "linear-gradient(90deg, transparent, rgba(59,130,246,0.45), rgba(139,92,246,0.3), transparent)" }}
             />
 
             {/* Header */}
@@ -177,33 +176,29 @@ export function FloatingChat() {
               style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}
             >
               <div className="flex items-center gap-3">
-                <div className="relative w-9 h-9 shrink-0">
+                <div className="relative w-8 h-8 shrink-0">
                   <div
-                    className="w-9 h-9 rounded-full flex items-center justify-center"
-                    style={{ background: "rgba(59,130,246,0.1)", border: "1px solid rgba(59,130,246,0.25)" }}
+                    className="w-8 h-8 rounded-full flex items-center justify-center"
+                    style={{ background: "rgba(59,130,246,0.1)", border: "1px solid rgba(59,130,246,0.22)" }}
                   >
                     <Bot className="w-4 h-4 text-blue-400" />
                   </div>
                   <span
-                    className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-green-400 border-2"
-                    style={{ borderColor: "#06080e" }}
+                    className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-green-400 border-2"
+                    style={{ borderColor: "#080a14" }}
                   />
                 </div>
                 <div>
                   <h3 className="text-sm font-semibold text-white leading-none mb-1">Krishna's AI</h3>
-                  <p className="text-[10px] text-white/30 flex items-center gap-1.5">
-                    <motion.span
-                      className="w-1.5 h-1.5 rounded-full bg-green-400 inline-block"
-                      animate={{ opacity: [1, 0.3, 1] }}
-                      transition={{ duration: 2, repeat: Infinity }}
-                    />
-                    Representing Krishna Varshith Kamanaboina
+                  <p className="text-[10px] text-white/28 flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-green-400 inline-block" />
+                    Online
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setIsOpen(false)}
-                className="w-7 h-7 rounded-full flex items-center justify-center text-white/30 hover:text-white hover:bg-white/8 transition-colors"
+                className="w-7 h-7 rounded-full flex items-center justify-center text-white/28 hover:text-white hover:bg-white/8 transition-colors duration-150"
                 data-testid="button-close-chat"
               >
                 <X className="w-4 h-4" />
@@ -215,15 +210,15 @@ export function FloatingChat() {
               {messages.map((msg) => (
                 <motion.div
                   key={msg.id}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.2 }}
+                  transition={{ duration: 0.18 }}
                   className={`max-w-[90%] text-sm leading-relaxed whitespace-pre-line ${msg.role === "ai" ? "self-start" : "self-end"}`}
                 >
                   {msg.role === "ai" ? (
                     <div
-                      className="px-4 py-3 rounded-2xl rounded-tl-sm text-white/70"
-                      style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)" }}
+                      className="px-4 py-3 rounded-2xl rounded-tl-sm text-white/68"
+                      style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.07)" }}
                     >
                       {msg.text}
                     </div>
@@ -232,7 +227,7 @@ export function FloatingChat() {
                       className="px-4 py-3 rounded-2xl rounded-tr-sm text-white"
                       style={{
                         background: "linear-gradient(135deg, #1d4ed8, #6d28d9)",
-                        boxShadow: "0 4px 16px rgba(29,78,216,0.3)",
+                        boxShadow: "0 3px 12px rgba(29,78,216,0.25)",
                       }}
                     >
                       {msg.text}
@@ -243,10 +238,11 @@ export function FloatingChat() {
 
               {isTyping && (
                 <motion.div
-                  initial={{ opacity: 0, y: 8 }}
+                  initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.15 }}
                   className="self-start px-4 py-3 rounded-2xl rounded-tl-sm"
-                  style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)" }}
+                  style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.07)" }}
                 >
                   <div className="flex items-center gap-1.5">
                     <span className="typing-dot" style={{ animationDelay: "0s" }} />
@@ -259,23 +255,22 @@ export function FloatingChat() {
               <div ref={messagesEndRef} />
             </div>
 
-            {/* Chips */}
+            {/* Quick action chips */}
             <AnimatePresence>
               {showChips && (
                 <motion.div
-                  initial={{ opacity: 0, y: 6 }}
+                  initial={{ opacity: 0, y: 4 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 4 }}
-                  className="px-4 pb-3 flex flex-wrap gap-2 shrink-0"
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.15 }}
+                  className="px-4 pb-3 flex flex-wrap gap-1.5 shrink-0"
                 >
                   {CHIPS.map((chip) => (
                     <button
                       key={chip.label}
                       onClick={() => handleSend(chip.query)}
-                      className="text-[11px] px-3 py-1.5 rounded-full text-white/45 hover:text-white transition-all duration-200"
+                      className="text-[11px] px-2.5 py-1.5 rounded-lg text-white/42 hover:text-white/80 transition-colors duration-150"
                       style={{ border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.03)" }}
-                      onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(255,255,255,0.08)")}
-                      onMouseLeave={(e) => (e.currentTarget.style.background = "rgba(255,255,255,0.03)")}
                     >
                       {chip.label}
                     </button>
@@ -292,67 +287,65 @@ export function FloatingChat() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
-                  placeholder="Ask about Krishna Varshith's work…"
-                  className="w-full rounded-full pl-4 pr-12 py-3 text-sm text-white placeholder-white/20 outline-none transition-all duration-200"
+                  placeholder="Ask about Krishna's work…"
+                  className="w-full rounded-xl pl-4 pr-12 py-3 text-sm text-white placeholder-white/18 outline-none transition-colors duration-150"
                   style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)" }}
-                  onFocus={(e) => { e.target.style.borderColor = "rgba(59,130,246,0.4)"; e.target.style.boxShadow = "0 0 0 3px rgba(59,130,246,0.07)"; }}
-                  onBlur={(e) => { e.target.style.borderColor = "rgba(255,255,255,0.08)"; e.target.style.boxShadow = "none"; }}
+                  onFocus={(e) => { e.target.style.borderColor = "rgba(59,130,246,0.35)"; }}
+                  onBlur={(e) => { e.target.style.borderColor = "rgba(255,255,255,0.08)"; }}
                   data-testid="input-chat"
                 />
-                <motion.button
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
+                <button
                   onClick={() => handleSend(input)}
                   disabled={!input.trim() || isTyping}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center text-white disabled:opacity-20 transition-opacity"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-white disabled:opacity-20 transition-opacity duration-150"
                   style={{ background: "linear-gradient(135deg, #1d4ed8, #6d28d9)" }}
                   data-testid="button-send-chat"
                 >
                   <Send className="w-3.5 h-3.5" />
-                </motion.button>
+                </button>
               </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Floating button */}
+      {/* FAB */}
       <div className="fixed bottom-6 right-6 z-50">
         <div className="relative w-14 h-14">
+          {/* Conic border */}
           <motion.div
-            className="absolute -inset-[3px] rounded-full"
+            className="absolute -inset-[2px] rounded-full"
             animate={{ rotate: 360 }}
-            transition={{ duration: 5, repeat: Infinity, ease: "linear" }}
-            style={{ background: "conic-gradient(from 0deg, rgba(59,130,246,0), rgba(59,130,246,0.65), rgba(139,92,246,0.45), rgba(59,130,246,0))" }}
+            transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+            style={{ background: "conic-gradient(from 0deg, rgba(59,130,246,0), rgba(59,130,246,0.6), rgba(139,92,246,0.4), rgba(59,130,246,0))" }}
           />
-          <div className="absolute inset-[1px] rounded-full" style={{ background: "#06080e" }} />
+          <div className="absolute inset-[1px] rounded-full" style={{ background: "#080a14" }} />
+          {/* Pulse ring — opacity + scale only */}
           <motion.div
             className="absolute inset-0 rounded-full"
-            animate={{ scale: [1, 1.45, 1], opacity: [0.2, 0, 0.2] }}
-            transition={{ duration: 3, repeat: Infinity, repeatDelay: 1 }}
-            style={{ background: "rgba(59,130,246,0.25)" }}
+            animate={{ scale: [1, 1.4, 1.4], opacity: [0.18, 0, 0] }}
+            transition={{ duration: 2.5, repeat: Infinity, repeatDelay: 1.2 }}
+            style={{ background: "rgba(59,130,246,0.22)" }}
           />
-          <motion.button
-            whileHover={{ scale: 1.08, boxShadow: "0 0 28px rgba(59,130,246,0.4)" }}
-            whileTap={{ scale: 0.94 }}
+          <button
             onClick={() => setIsOpen(!isOpen)}
             className="relative w-14 h-14 rounded-full flex items-center justify-center z-10"
-            style={{ background: "rgba(59,130,246,0.12)", border: "1px solid rgba(59,130,246,0.3)", backdropFilter: "blur(8px)" }}
+            style={{ background: "rgba(59,130,246,0.1)", border: "1px solid rgba(59,130,246,0.28)" }}
             data-testid="button-toggle-chat"
             title="Ask Krishna's AI"
           >
             <AnimatePresence mode="wait">
               {isOpen ? (
-                <motion.span key="close" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.15 }}>
+                <motion.span key="close" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.14 }}>
                   <X className="w-5 h-5 text-blue-400" />
                 </motion.span>
               ) : (
-                <motion.span key="open" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.15 }}>
+                <motion.span key="open" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.14 }}>
                   <Sparkles className="w-5 h-5 text-blue-400" />
                 </motion.span>
               )}
             </AnimatePresence>
-          </motion.button>
+          </button>
         </div>
       </div>
     </>
