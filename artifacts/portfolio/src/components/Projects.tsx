@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, ChevronUp } from "lucide-react";
+import { ArrowUpRight, ChevronUp, Zap, Check, TrendingUp } from "lucide-react";
 
 interface CaseStudy {
   number: string;
   title: string;
-  impact: string;
   tagline: string;
-  badge?: string;
+  buildTime: string;
+  status: "Production-ready" | "Prototype";
+  outcomeMetric: string;
   problem: string;
   solution: string;
   architecture: string;
@@ -22,9 +23,10 @@ const CASE_STUDIES: CaseStudy[] = [
   {
     number: "01",
     title: "Verify.ai",
-    impact: "90% faster verification",
     tagline: "AI pipeline that validates any document — ID, certificate, or form — in under 3 seconds.",
-    badge: "Shipped in 4–5 hours",
+    buildTime: "4–5 hrs",
+    status: "Production-ready",
+    outcomeMetric: "90% faster verification",
     problem:
       "Businesses lose hours every day to manual document verification — reviewers checking IDs, certificates, and forms by hand. The process is slow, inconsistent, and doesn't scale.",
     solution:
@@ -44,8 +46,10 @@ const CASE_STUDIES: CaseStudy[] = [
   {
     number: "02",
     title: "Persona Creator",
-    impact: "Full persona in under 10s",
     tagline: "Chained LLM calls that generate consistent, schema-validated AI personas from a one-liner.",
+    buildTime: "Solo build",
+    status: "Production-ready",
+    outcomeMetric: "Full persona in <10s",
     problem:
       "Creating coherent AI personas — with consistent voice, backstory, personality traits, and sample dialogue — requires hours of manual prompt iteration. A serious time drain for teams building chatbots or games.",
     solution:
@@ -65,8 +69,10 @@ const CASE_STUDIES: CaseStudy[] = [
   {
     number: "03",
     title: "MediBuddy AI",
-    impact: "50+ query types handled",
     tagline: "Multi-intent health assistant with safety-first triage and sub-2s streaming responses.",
+    buildTime: "Solo build",
+    status: "Production-ready",
+    outcomeMetric: "50+ query types handled",
     problem:
       "Outside clinic hours, patients have no reliable way to understand symptoms, check medication interactions, or decide if they need emergency care. Generic web searches are unreliable and anxiety-inducing.",
     solution:
@@ -98,53 +104,38 @@ function CaseStudyCard({ study, index }: { study: CaseStudy; index: number }) {
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
       onClick={() => setExpanded(!expanded)}
-      whileHover={expanded ? {} : { y: -4 }}
-      className="group relative rounded-2xl cursor-pointer overflow-hidden transition-shadow duration-300"
+      whileHover={expanded ? {} : { y: -3 }}
+      className="group relative rounded-2xl cursor-pointer overflow-hidden"
       style={{
         background: "rgba(255,255,255,0.03)",
         border: `1px solid ${hovered || expanded ? study.accentColor + "30" : "rgba(255,255,255,0.07)"}`,
-        boxShadow: hovered || expanded ? `0 12px 40px ${study.accentColor}10` : "none",
+        boxShadow: hovered || expanded ? `0 12px 40px ${study.accentColor}0d` : "none",
         transition: "border-color 0.25s ease, box-shadow 0.25s ease",
       }}
       data-testid={`case-study-card-${index}`}
     >
-      {/* Accent bar — left edge */}
+      {/* Left accent bar */}
       <div
-        className="absolute left-0 top-0 bottom-0 w-[3px] rounded-l-2xl transition-opacity duration-300"
+        className="absolute left-0 top-0 bottom-0 w-[3px] rounded-l-2xl"
         style={{
           background: study.accentColor,
           opacity: hovered || expanded ? 1 : 0,
+          transition: "opacity 0.25s ease",
         }}
       />
 
-      {/* Card header — always visible */}
       <div className="p-6 pb-0">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex items-start gap-4">
+        {/* Title row */}
+        <div className="flex items-start justify-between gap-4 mb-4">
+          <div className="flex items-start gap-3">
             <span
               className="text-[11px] font-mono font-bold mt-0.5 shrink-0"
               style={{ color: study.accentColor }}
             >
               {study.number}
             </span>
-            <div>
-              <div className="flex flex-wrap items-center gap-2 mb-1">
-                <h3 className="text-lg font-bold text-white tracking-tight">{study.title}</h3>
-                {study.badge && (
-                  <span
-                    className="text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full"
-                    style={{ color: study.accentColor, background: study.accentMuted }}
-                  >
-                    {study.badge}
-                  </span>
-                )}
-              </div>
-              <p className="text-base font-semibold" style={{ color: study.accentColor }}>
-                {study.impact}
-              </p>
-            </div>
+            <h3 className="text-lg font-bold text-white tracking-tight">{study.title}</h3>
           </div>
-
           <div className="shrink-0 flex items-center gap-3">
             <a
               href={study.codeLink}
@@ -152,44 +143,64 @@ function CaseStudyCard({ study, index }: { study: CaseStudy; index: number }) {
               rel="noreferrer"
               onClick={(e) => e.stopPropagation()}
               className="text-[11px] text-white/25 hover:text-white/60 flex items-center gap-0.5 transition-colors"
-              data-testid={`link-code-${index}`}
             >
               Code <ArrowUpRight className="w-3 h-3" />
             </a>
             {expanded && (
-              <motion.span
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="text-white/25"
-              >
+              <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-white/25">
                 <ChevronUp className="w-4 h-4" />
               </motion.span>
             )}
           </div>
         </div>
 
-        {/* Hover reveal: tagline */}
+        {/* Credibility signals — always visible */}
+        <div className="flex flex-wrap gap-2 mb-4">
+          <span
+            className="flex items-center gap-1 text-[10px] font-semibold px-2 py-1 rounded-md"
+            style={{ color: "#f59e0b", background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.15)" }}
+          >
+            <Zap className="w-2.5 h-2.5" />
+            {study.buildTime}
+          </span>
+          <span
+            className="flex items-center gap-1 text-[10px] font-semibold px-2 py-1 rounded-md"
+            style={{ color: "#10b981", background: "rgba(16,185,129,0.08)", border: "1px solid rgba(16,185,129,0.15)" }}
+          >
+            <Check className="w-2.5 h-2.5" />
+            {study.status}
+          </span>
+          <span
+            className="flex items-center gap-1 text-[10px] font-semibold px-2 py-1 rounded-md"
+            style={{ color: study.accentColor, background: study.accentMuted, border: `1px solid ${study.accentColor}25` }}
+          >
+            <TrendingUp className="w-2.5 h-2.5" />
+            {study.outcomeMetric}
+          </span>
+        </div>
+
+        {/* Hover: tagline */}
         <AnimatePresence>
           {(hovered || expanded) && (
             <motion.p
-              initial={{ opacity: 0, y: 4, height: 0 }}
-              animate={{ opacity: 1, y: 0, height: "auto" }}
-              exit={{ opacity: 0, y: 4, height: 0 }}
-              transition={{ duration: 0.2 }}
-              className="text-sm text-white/45 leading-relaxed mt-3 overflow-hidden"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.18 }}
+              className="text-sm text-white/40 leading-relaxed overflow-hidden"
             >
               {study.tagline}
             </motion.p>
           )}
         </AnimatePresence>
 
-        {/* Tech tags — always visible */}
+        {/* Tech tags */}
         <div className="flex flex-wrap gap-1.5 mt-4 pb-6">
           {study.tech.map((t) => (
             <span
               key={t}
-              className="text-[10px] px-2 py-0.5 rounded text-white/30"
-              style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.07)" }}
+              className="text-[10px] px-2 py-0.5 rounded text-white/28"
+              style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.07)" }}
             >
               {t}
             </span>
@@ -197,7 +208,7 @@ function CaseStudyCard({ study, index }: { study: CaseStudy; index: number }) {
         </div>
       </div>
 
-      {/* Expanded case study content */}
+      {/* Expanded case study */}
       <AnimatePresence>
         {expanded && (
           <motion.div
@@ -221,17 +232,14 @@ function CaseStudyCard({ study, index }: { study: CaseStudy; index: number }) {
               </div>
               <div className="md:col-span-2">
                 <p className="text-[9px] font-bold uppercase tracking-widest text-white/20 mb-2">Architecture</p>
-                <p className="text-sm text-white/50 leading-relaxed font-mono text-[11px]">{study.architecture}</p>
+                <p className="text-[11px] text-white/45 leading-relaxed font-mono">{study.architecture}</p>
               </div>
               <div className="md:col-span-2">
                 <p className="text-[9px] font-bold uppercase tracking-widest text-white/20 mb-3">Results</p>
                 <ul className="space-y-1.5">
                   {study.result.map((r) => (
                     <li key={r} className="flex items-start gap-2.5 text-sm text-white/55">
-                      <span
-                        className="mt-2 w-1 h-1 rounded-full shrink-0"
-                        style={{ background: study.accentColor }}
-                      />
+                      <span className="mt-2 w-1 h-1 rounded-full shrink-0" style={{ background: study.accentColor }} />
                       {r}
                     </li>
                   ))}

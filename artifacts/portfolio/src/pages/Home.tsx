@@ -3,8 +3,8 @@ import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { Metrics } from "@/components/Metrics";
 import { Projects } from "@/components/Projects";
+import { RecentActivity } from "@/components/RecentActivity";
 import { Skills } from "@/components/Skills";
-import { Timeline } from "@/components/Timeline";
 import { GitHubStats } from "@/components/GitHubStats";
 import { About } from "@/components/About";
 import { Education } from "@/components/Education";
@@ -85,7 +85,7 @@ export default function Home() {
         <Metrics />
         <div className="fade-in-section"><About /></div>
         <Projects />
-        <Timeline />
+        <RecentActivity />
         <Skills />
         <div className="fade-in-section"><GitHubStats /></div>
         <div className="fade-in-section"><Education /></div>
