@@ -11,20 +11,24 @@ import { Education } from "@/components/Education";
 import { Contact } from "@/components/Contact";
 import { CTA } from "@/components/CTA";
 import { FloatingChat } from "@/components/FloatingChat";
+import { AmbientBackground } from "@/components/AmbientBackground";
 
-const sectionVariants = {
-  hidden: { opacity: 0, y: 28 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.4, 0, 0.2, 1] } },
-};
-
-function ScrollSection({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
+function ScrollSection({
+  children,
+  delay = 0,
+  className = "",
+}: {
+  children: React.ReactNode;
+  delay?: number;
+  className?: string;
+}) {
   return (
     <motion.div
-      variants={sectionVariants}
-      initial="hidden"
-      whileInView="visible"
+      initial={{ opacity: 0, y: 24, filter: "blur(4px)" }}
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ delay }}
+      transition={{ duration: 0.55, delay, ease: [0.4, 0, 0.2, 1] }}
+      className={className}
     >
       {children}
     </motion.div>
@@ -34,7 +38,7 @@ function ScrollSection({ children, delay = 0 }: { children: React.ReactNode; del
 export default function Home() {
   const spotlightRef = useRef<HTMLDivElement>(null);
 
-  // Cursor spotlight — lerp-smoothed radial glow
+  // Lerp-smoothed cursor spotlight
   useEffect(() => {
     const el = spotlightRef.current;
     if (!el) return;
@@ -44,8 +48,8 @@ export default function Home() {
     const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
     const animate = () => {
-      cx = lerp(cx, tx, 0.09);
-      cy = lerp(cy, ty, 0.09);
+      cx = lerp(cx, tx, 0.085);
+      cy = lerp(cy, ty, 0.085);
       el.style.left = cx + "px";
       el.style.top = cy + "px";
       raf = requestAnimationFrame(animate);
@@ -66,15 +70,18 @@ export default function Home() {
 
   return (
     <div className="min-h-screen w-full relative">
+      {/* Ambient animated background */}
+      <AmbientBackground />
+
       {/* Cursor spotlight */}
       <div
         ref={spotlightRef}
-        className="fixed pointer-events-none z-[2] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0 transition-opacity duration-700"
+        className="fixed pointer-events-none z-[3] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0 transition-opacity duration-700"
         style={{
-          width: "560px",
-          height: "560px",
+          width: "580px",
+          height: "580px",
           background:
-            "radial-gradient(circle, rgba(59,130,246,0.05) 0%, rgba(139,92,246,0.025) 35%, transparent 70%)",
+            "radial-gradient(circle, rgba(59,130,246,0.048) 0%, rgba(139,92,246,0.022) 38%, transparent 70%)",
         }}
         aria-hidden
       />
@@ -90,7 +97,7 @@ export default function Home() {
           <About />
         </ScrollSection>
 
-        {/* Projects has its own internal reveal per card */}
+        {/* Projects: manages its own per-card scroll reveal */}
         <Projects />
 
         <ScrollSection delay={0}>
@@ -114,7 +121,7 @@ export default function Home() {
 
       <FloatingChat />
 
-      <footer className="py-6 text-center text-xs text-white/15 border-t border-white/5 relative z-10">
+      <footer className="py-6 text-center text-xs text-white/12 border-t border-white/5 relative z-10">
         <p>© {new Date().getFullYear()} Krishna Varshith Kamanaboina · Built with React + Framer Motion</p>
       </footer>
     </div>
